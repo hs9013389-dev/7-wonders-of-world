@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven Wonders of the World</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#091426;color:white;font-family:Arial,sans-serif}
+nav{padding:22px;background:#13243a;color:#e9bd75;font-size:22px;font-weight:bold}
+.hero{text-align:center;padding:90px 20px;background:linear-gradient(#07111b99,#07111b99),url('https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=1500') center/cover}
+h1{font-size:clamp(38px,7vw,75px);margin:15px 0}
+h1 span{color:#e9bd75}
+.hero p{line-height:1.8}
+.btn{display:inline-block;background:#e9bd75;color:#091426;padding:14px 22px;text-decoration:none;font-weight:bold;margin-top:20px;border-radius:5px}
+section{padding:65px 7%}
+.heading{text-align:center;margin-bottom:35px}
+.heading h2{font-size:35px;color:#e9bd75}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.card{background:#152940;border-radius:10px;overflow:hidden;border:1px solid #ffffff20}
+.card img{width:100%;height:190px;object-fit:cover}
+.content{padding:18px}
+.content h3{color:#e9bd75}
+.content p{color:#c4ccda;line-height:1.7;font-size:14px}
+button{background:#e9bd75;border:0;padding:10px 14px;border-radius:4px;font-weight:bold;cursor:pointer}
+.about{background:#13243a;line-height:1.9;color:#d2dbe6}
+footer{text-align:center;padding:30px;color:#e9bd75;background:#060d17}
+</style>
+</head>
+<body>
+<nav>✦ WONDERWORLD</nav>
+<header class="hero">
+<p>DISCOVER THE EXTRAORDINARY</p>
+<h1>THE SEVEN <span>WONDERS</span><br>OF THE WORLD</h1>
+<p>Explore seven incredible places and discover their amazing stories.</p>
+<a class="btn" href="#wonders">EXPLORE NOW ↓</a>
+</header>
+<section id="wonders">
+<div class="heading">
+<h2>Explore The Seven Wonders</h2>
+<p>Seven places. Seven amazing stories.</p>
+</div>
+<div class="grid" id="cards"></div>
+</section>
+<section class="about">
+<h2>About The Seven Wonders</h2>
+<p>The New Seven Wonders of the World were selected through a worldwide public poll in 2007. These remarkable places represent human creativity, culture, architecture and engineering. Each monument has a unique story and a special place in world history.</p>
+</section>
+<footer>
+<h2>WONDERWORLD</h2>
+<p>Explore • Discover • Learn</p>
+<p>Created with curiosity and creativity.</p>
+</footer>
+<script>
+const wonders=[
+["Great Wall of China","CHINA","A huge network of ancient fortifications built across northern China.","https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=700","The Great Wall was built and rebuilt by different Chinese dynasties over many centuries. It helped protect territories and control movement.","It is a network of walls, not one single continuous wall."],
+["Petra","JORDAN","An ancient city carved into beautiful rose-coloured rocks.","https://images.unsplash.com/photo-1579606032821-4e6161c81bd3?w=700","Petra was an important trading centre of the Nabataean civilisation. Its buildings and tombs were carved into sandstone cliffs.","Petra is known as the Rose City."],
+["Christ the Redeemer","BRAZIL","A famous statue overlooking Rio de Janeiro.","https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=700","The statue of Jesus Christ was completed in 1931 and overlooks Rio de Janeiro from Mount Corcovado.","It has become one of Brazil's most recognised landmarks."],
+["Machu Picchu","PERU","A spectacular ancient Inca site in the Andes Mountains.","https://images.unsplash.com/photo-1526392060635-9d6019884377?w=700","Machu Picchu was built by the Inca civilisation in the fifteenth century. Its stone buildings and terraces fit into a dramatic mountain landscape.","It stands high in the Andes Mountains."],
+["Chichen Itza","MEXICO","A remarkable archaeological city of the ancient Maya.","https://images.unsplash.com/photo-1518638150340-f706e86654de?w=700","Chichen Itza was a major Maya centre. Its famous pyramid is called El Castillo or the Temple of Kukulcan.","Its architecture reflects Maya astronomical knowledge."],
+["Colosseum","ITALY","A magnificent ancient Roman amphitheatre in Rome.","https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=700","The Colosseum opened in the first century CE and hosted public events and spectacles in ancient Rome.","It is the largest ancient amphitheatre ever built."],
+["Taj Mahal","INDIA","A beautiful white marble monument in Agra.","https://images.unsplash.com/photo-1564507592333-c60657eea523?w=700","The Taj Mahal was commissioned by Mughal emperor Shah Jahan in memory of his wife Mumtaz Mahal.","It is a UNESCO World Heritage Site."]
+];
+const container=document.getElementById("cards");
+wonders.forEach((w,i)=>{
+const card=document.createElement("article");
+card.className="card";
+card.innerHTML=`<img src="${w[3]}" alt="${w[0]}" loading="lazy"><div class="content"><small style="color:#e9bd75">${w[1]} · 0${i+1}</small><h3>${w[0]}</h3><p>${w[2]}</p><button onclick="showDetails(${i})">DISCOVER MORE</button></div>`;
+container.appendChild(card);
+});
+function showDetails(i){
+const w=wonders[i];
+alert(w[0]+"\n\n"+w[4]+"\n\nInteresting fact: "+w[5]);
+}
+</script>
+</body>
+</html>
+  
