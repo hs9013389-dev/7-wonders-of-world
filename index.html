@@ -1,41 +1,145 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Seven Wonders of the World</title>
+<title>WonderWorld - Seven Wonders</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#091426;color:white;font-family:Arial,sans-serif}
-nav{padding:22px;background:#13243a;color:#e9bd75;font-size:22px;font-weight:bold}
-.hero{text-align:center;padding:90px 20px;background:linear-gradient(#07111b99,#07111b99),url('https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=1500') center/cover}
-h1{font-size:clamp(38px,7vw,75px);margin:15px 0}
-h1 span{color:#e9bd75}
-.hero p{line-height:1.8}
-.btn{display:inline-block;background:#e9bd75;color:#091426;padding:14px 22px;text-decoration:none;font-weight:bold;margin-top:20px;border-radius:5px}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{
+ margin:0;
+ background:#091426;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+nav{
+ padding:22px 7%;
+ background:#13243a;
+ color:#e9bd75;
+ font-size:25px;
+ font-weight:bold;
+}
+.hero{
+ text-align:center;
+ padding:100px 20px;
+ background:linear-gradient(#07111bbb,#07111bbb),
+ url('https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=1500') center/cover;
+}
+h1{font-size:clamp(38px,7vw,75px)}
+h1 span,.heading h2{color:#e9bd75}
+.hero p{line-height:1.8;font-size:18px}
+.btn,button{
+ display:inline-block;
+ background:#e9bd75;
+ color:#091426;
+ padding:14px 22px;
+ border:0;
+ border-radius:5px;
+ font-weight:bold;
+ cursor:pointer;
+ text-decoration:none;
+}
 section{padding:65px 7%}
 .heading{text-align:center;margin-bottom:35px}
-.heading h2{font-size:35px;color:#e9bd75}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
-.card{background:#152940;border-radius:10px;overflow:hidden;border:1px solid #ffffff20}
-.card img{width:100%;height:190px;object-fit:cover}
-.content{padding:18px}
-.content h3{color:#e9bd75}
-.content p{color:#c4ccda;line-height:1.7;font-size:14px}
-button{background:#e9bd75;border:0;padding:10px 14px;border-radius:4px;font-weight:bold;cursor:pointer}
-.about{background:#13243a;line-height:1.9;color:#d2dbe6}
-footer{text-align:center;padding:30px;color:#e9bd75;background:#060d17}
+.heading h2{font-size:35px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ gap:24px;
+}
+.card{
+ background:#152940;
+ border-radius:12px;
+ overflow:hidden;
+ border:1px solid #ffffff25;
+ transition:.3s;
+}
+.card:hover{transform:translateY(-5px)}
+.card img{
+ width:100%;
+ height:210px;
+ object-fit:cover;
+}
+.content{padding:22px}
+.content h3{color:#e9bd75;font-size:23px}
+.content p{color:#c4ccda;line-height:1.8}
+.content button{margin-top:10px}
+.about{
+ background:#13243a;
+ line-height:1.9;
+ color:#d2dbe6;
+}
+.about h2{color:#e9bd75}
+footer{
+ text-align:center;
+ padding:35px;
+ color:#e9bd75;
+ background:#060d17;
+}
+
+/* Detailed information window */
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:1000;
+ background:#000d;
+ padding:18px;
+ overflow-y:auto;
+}
+.modal-box{
+ max-width:850px;
+ margin:25px auto;
+ background:#13243a;
+ border:1px solid #e9bd75;
+ border-radius:12px;
+ padding:25px;
+ position:relative;
+}
+.close{
+ position:sticky;
+ top:0;
+ float:right;
+ background:#e9bd75;
+ padding:10px 16px;
+ font-size:18px;
+}
+.modal h2{color:#e9bd75;font-size:30px}
+.modal h3{
+ color:#e9bd75;
+ margin-top:28px;
+ border-bottom:1px solid #ffffff30;
+ padding-bottom:8px;
+}
+.modal p,.modal li{
+ color:#d2dbe6;
+ line-height:1.9;
+ font-size:16px;
+}
+.modal li{margin-bottom:8px}
+.info-label{color:#e9bd75;font-weight:bold}
+@media(max-width:600px){
+ .hero{padding:65px 18px}
+ section{padding:45px 5%}
+ .modal-box{padding:18px}
+}
 </style>
 </head>
+
 <body>
+
 <nav>✦ WONDERWORLD</nav>
+
 <header class="hero">
 <p>DISCOVER THE EXTRAORDINARY</p>
 <h1>THE SEVEN <span>WONDERS</span><br>OF THE WORLD</h1>
 <p>Explore seven incredible places and discover their amazing stories.</p>
 <a class="btn" href="#wonders">EXPLORE NOW ↓</a>
 </header>
+
 <section id="wonders">
 <div class="heading">
 <h2>Explore The Seven Wonders</h2>
@@ -43,37 +147,224 @@ footer{text-align:center;padding:30px;color:#e9bd75;background:#060d17}
 </div>
 <div class="grid" id="cards"></div>
 </section>
+
 <section class="about">
-<h2>About The Seven Wonders</h2>
-<p>The New Seven Wonders of the World were selected through a worldwide public poll in 2007. These remarkable places represent human creativity, culture, architecture and engineering. Each monument has a unique story and a special place in world history.</p>
+<h2>About The New Seven Wonders</h2>
+<p>
+The New Seven Wonders of the World were announced in 2007
+after a worldwide public voting campaign organised by the
+New7Wonders Foundation. These seven monuments represent
+human creativity, culture, architecture and engineering.
+They are located across different countries and each has
+a unique story.
+</p>
+<p>
+From the ancient walls of China to the beautiful Taj Mahal
+in India, these places remind us of the achievements of
+different civilisations throughout history.
+</p>
 </section>
+
 <footer>
-<h2>WONDERWORLD</h2>
+<h2>✦ WONDERWORLD</h2>
 <p>Explore • Discover • Learn</p>
 <p>Created with curiosity and creativity.</p>
 </footer>
+
+<div class="modal" id="detailModal">
+ <div class="modal-box">
+  <button class="close" onclick="closeDetails()">✕ CLOSE</button>
+  <div id="detailContent"></div>
+ </div>
+</div>
+
 <script>
-const wonders=[
-["Great Wall of China","CHINA","A huge network of ancient fortifications built across northern China.","https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=700","The Great Wall was built and rebuilt by different Chinese dynasties over many centuries. It helped protect territories and control movement.","It is a network of walls, not one single continuous wall."],
-["Petra","JORDAN","An ancient city carved into beautiful rose-coloured rocks.","https://images.unsplash.com/photo-1579606032821-4e6161c81bd3?w=700","Petra was an important trading centre of the Nabataean civilisation. Its buildings and tombs were carved into sandstone cliffs.","Petra is known as the Rose City."],
-["Christ the Redeemer","BRAZIL","A famous statue overlooking Rio de Janeiro.","https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=700","The statue of Jesus Christ was completed in 1931 and overlooks Rio de Janeiro from Mount Corcovado.","It has become one of Brazil's most recognised landmarks."],
-["Machu Picchu","PERU","A spectacular ancient Inca site in the Andes Mountains.","https://images.unsplash.com/photo-1526392060635-9d6019884377?w=700","Machu Picchu was built by the Inca civilisation in the fifteenth century. Its stone buildings and terraces fit into a dramatic mountain landscape.","It stands high in the Andes Mountains."],
-["Chichen Itza","MEXICO","A remarkable archaeological city of the ancient Maya.","https://images.unsplash.com/photo-1518638150340-f706e86654de?w=700","Chichen Itza was a major Maya centre. Its famous pyramid is called El Castillo or the Temple of Kukulcan.","Its architecture reflects Maya astronomical knowledge."],
-["Colosseum","ITALY","A magnificent ancient Roman amphitheatre in Rome.","https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=700","The Colosseum opened in the first century CE and hosted public events and spectacles in ancient Rome.","It is the largest ancient amphitheatre ever built."],
-["Taj Mahal","INDIA","A beautiful white marble monument in Agra.","https://images.unsplash.com/photo-1564507592333-c60657eea523?w=700","The Taj Mahal was commissioned by Mughal emperor Shah Jahan in memory of his wife Mumtaz Mahal.","It is a UNESCO World Heritage Site."]
-];
-const container=document.getElementById("cards");
-wonders.forEach((w,i)=>{
-const card=document.createElement("article");
-card.className="card";
-card.innerHTML=`<img src="${w[3]}" alt="${w[0]}" loading="lazy"><div class="content"><small style="color:#e9bd75">${w[1]} · 0${i+1}</small><h3>${w[0]}</h3><p>${w[2]}</p><button onclick="showDetails(${i})">DISCOVER MORE</button></div>`;
-container.appendChild(card);
-});
-function showDetails(i){
-const w=wonders[i];
-alert(w[0]+"\n\n"+w[4]+"\n\nInteresting fact: "+w[5]);
+const wonders = [
+
+{
+name:"Great Wall of China",
+country:"China",
+image:"https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=700",
+intro:"The Great Wall of China is one of the most remarkable construction achievements in human history. It is a vast network of defensive walls, watchtowers and fortifications stretching across northern China.",
+location:"Northern China",
+built:"Different sections were built from around the 7th century BCE onwards. Major construction and rebuilding continued under several dynasties, especially the Ming Dynasty.",
+history:"The wall was developed by different Chinese states and dynasties to defend territories and control movement along their northern borders. The Qin Dynasty connected earlier walls, while the Ming Dynasty built many of the best-preserved sections seen today.",
+architecture:"The Great Wall includes stone, brick, earth and other locally available materials. Watchtowers were built at intervals for observation and communication. Its route follows mountains, ridges and difficult terrain.",
+importance:"It represents China's long history of defence, organisation and engineering. It also reflects the work of generations of builders and the development of Chinese civilisation.",
+facts:[
+"It is a network of walls and fortifications, not one single continuous wall.",
+"Many sections were built during the Ming Dynasty.",
+"Watchtowers helped with observation and communication.",
+"Different regions used different construction materials.",
+"It was added to the UNESCO World Heritage List in 1987."
+]
+},
+
+{
+name:"Petra",
+country:"Jordan",
+image:"https://images.unsplash.com/photo-1579606032821-4e6161c81bd3?w=700",
+intro:"Petra is an ancient archaeological city in southern Jordan. It is famous for its rose-coloured sandstone buildings carved directly into cliffs and rock faces.",
+location:"Ma'an Governorate, southern Jordan",
+built:"Petra developed as an important Nabataean centre from around the 4th century BCE.",
+history:"Petra became the capital of the Nabataean Kingdom. Its location helped traders connect routes carrying goods between Arabia, Egypt and the Mediterranean world. The city later became part of the Roman Empire.",
+architecture:"Its most famous monument, Al-Khazneh or the Treasury, has an impressive rock-cut facade. Petra also contains tombs, temples, streets and a remarkable water-management system of channels, cisterns and dams.",
+importance:"Petra demonstrates the artistic skill, commercial success and engineering knowledge of the Nabataeans. Its water systems helped support a settlement in a dry environment.",
+facts:[
+"Petra is often called the Rose City because of its pink-red stone.",
+"The Treasury is one of its most famous monuments.",
+"The Nabataeans developed advanced water-management systems.",
+"Petra was an important centre of ancient trade.",
+"It became a UNESCO World Heritage Site in 1985."
+]
+},
+
+{
+name:"Christ the Redeemer",
+country:"Brazil",
+image:"https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=700",
+intro:"Christ the Redeemer is a monumental statue of Jesus Christ overlooking the city of Rio de Janeiro. It stands on Mount Corcovado and is one of Brazil's most recognised landmarks.",
+location:"Mount Corcovado, Rio de Janeiro, Brazil",
+built:"Construction took place between 1922 and 1931. The statue was officially inaugurated in 1931.",
+history:"The idea for a large Christian monument on Mount Corcovado developed in the early 20th century. The project involved Brazilian engineers and artists, with French sculptor Paul Landowski contributing to the design.",
+architecture:"The statue is approximately 30 metres tall, excluding its pedestal. It is made from reinforced concrete and covered with small triangular pieces of soapstone. Its outstretched arms form a distinctive cross-like shape.",
+importance:"It has become a symbol of Rio de Janeiro and a major cultural and religious landmark. It represents faith, welcome and the artistic achievements of its creators.",
+facts:[
+"The statue stands on Mount Corcovado.",
+"It was inaugurated in 1931.",
+"French sculptor Paul Landowski worked on its design.",
+"It is covered with small pieces of soapstone.",
+"The surrounding Rio de Janeiro landscape received UNESCO World Heritage recognition in 2016."
+]
+},
+
+{
+name:"Machu Picchu",
+country:"Peru",
+image:"https://images.unsplash.com/photo-1526392060635-9d6019884377?w=700",
+intro:"Machu Picchu is an ancient Inca settlement located high in the Andes Mountains of Peru. It is famous for its mountain setting, stone buildings and carefully planned terraces.",
+location:"Cusco Region, Peru",
+built:"It was constructed during the 15th century, during the period of the Inca ruler Pachacuti.",
+history:"Machu Picchu was part of the Inca civilisation, which developed a powerful empire across western South America. The site was not widely known internationally until Hiram Bingham's 1911 expedition brought it to wider attention.",
+architecture:"The settlement contains stone houses, temples, terraces and plazas. Inca builders fitted carefully shaped stones together without using ordinary mortar. The terraces helped support agriculture and manage the steep landscape.",
+importance:"Machu Picchu provides valuable evidence of Inca planning, construction and agricultural knowledge. Its setting also shows how the Incas adapted settlements to mountainous environments.",
+facts:[
+"It stands high in the Andes Mountains.",
+"It was built during the 15th century.",
+"The Incas used carefully fitted stone blocks.",
+"Agricultural terraces cover parts of the mountain slopes.",
+"It became a UNESCO World Heritage Site in 1983."
+]
+},
+
+{
+name:"Chichen Itza",
+country:"Mexico",
+image:"https://images.unsplash.com/photo-1518638150340-f706e86654de?w=700",
+intro:"Chichen Itza is a major archaeological site on Mexico's Yucatan Peninsula. It was an important centre of the ancient Maya civilisation and is famous for its pyramid and other ceremonial buildings.",
+location:"Yucatan Peninsula, Mexico",
+built:"The city developed over several centuries and was especially influential during the first and early second millennia CE.",
+history:"Chichen Itza became a powerful political, economic and religious centre. Its buildings reflect Maya traditions as well as influences and connections with other cultures of Mesoamerica.",
+architecture:"Its best-known structure is El Castillo, also called the Temple of Kukulcan. The site also contains the Great Ball Court, the Temple of the Warriors and the Sacred Cenote.",
+importance:"The site reveals the Maya achievements in mathematics, astronomy, architecture and urban planning. Its buildings help researchers understand the beliefs and society of the Maya.",
+facts:[
+"El Castillo is dedicated to the feathered-serpent deity Kukulcan.",
+"The site includes a large ancient ball court.",
+"The Sacred Cenote is a natural water-filled sinkhole.",
+"Some architectural features reflect astronomical observations.",
+"It became a UNESCO World Heritage Site in 1988."
+]
+},
+
+{
+name:"Colosseum",
+country:"Italy",
+image:"https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=700",
+intro:"The Colosseum is a huge ancient amphitheatre in Rome, Italy. It is one of the most famous surviving monuments of the Roman Empire.",
+location:"Rome, Italy",
+built:"Construction began under Emperor Vespasian around 70–72 CE. It was inaugurated by Emperor Titus around 80 CE.",
+history:"The Colosseum was built during the Flavian dynasty. It hosted public spectacles and events in ancient Rome. Over later centuries, it was affected by earthquakes, stone removal and changing uses.",
+architecture:"The building is an elliptical amphitheatre with multiple levels of arches and seating. Its design allowed large audiences to enter and leave through many passageways. Underground spaces were used for event preparations.",
+importance:"The Colosseum represents Roman engineering, architecture and public life. It remains an important symbol of ancient Rome and a major historical monument.",
+facts:[
+"It was built during the Flavian dynasty.",
+"It is an elliptical amphitheatre.",
+"It hosted public events in ancient Rome.",
+"It used arches and carefully planned passageways.",
+"It is part of the UNESCO-listed Historic Centre of Rome."
+]
+},
+
+{
+name:"Taj Mahal",
+country:"India",
+image:"https://images.unsplash.com/photo-1564507592333-c60657eea523?w=700",
+intro:"The Taj Mahal is a magnificent white marble mausoleum in Agra, India. It is admired around the world for its symmetry, beautiful decoration and Mughal architecture.",
+location:"Agra, Uttar Pradesh, India",
+built:"Construction began around 1632 under Mughal Emperor Shah Jahan. The main mausoleum was substantially completed in the late 1640s, while the wider complex took longer.",
+history:"Shah Jahan commissioned the monument in memory of his wife Mumtaz Mahal. The complex was designed and constructed by skilled architects, craftspeople and workers from different regions.",
+architecture:"The Taj Mahal combines Persian, Islamic and Indian architectural influences. It features a large central dome, four minarets, marble inlay work, calligraphy, gardens and a carefully balanced layout.",
+importance:"The monument is widely recognised as a masterpiece of Mughal architecture. It represents artistic achievement and is an important part of India's cultural heritage.",
+facts:[
+"It is located on the banks of the Yamuna River.",
+"It was commissioned by Emperor Shah Jahan.",
+"It was built in memory of Mumtaz Mahal.",
+"Its decoration includes detailed marble inlay work.",
+"It became a UNESCO World Heritage Site in 1983."
+]
 }
+
+];
+
+const container=document.getElementById("cards");
+
+wonders.forEach((w,i)=>{
+ const card=document.createElement("article");
+ card.className="card";
+ card.innerHTML=`
+ <img src="${w.image}" alt="${w.name}" loading="lazy">
+ <div class="content">
+ <small style="color:#e9bd75">${w.country.toUpperCase()} · 0${i+1}</small>
+ <h3>${w.name}</h3>
+ <p>${w.intro}</p>
+ <button onclick="showDetails(${i})">DISCOVER MORE</button>
+ </div>`;
+ container.appendChild(card);
+});
+
+function showDetails(i){
+ const w=wonders[i];
+ document.getElementById("detailContent").innerHTML=`
+ <h2>${w.name}</h2>
+ <p>${w.intro}</p>
+ <p><span class="info-label">Location:</span> ${w.location}</p>
+ <p><span class="info-label">Construction period:</span> ${w.built}</p>
+
+ <h3>1. History</h3>
+ <p>${w.history}</p>
+
+ <h3>2. Architecture and Design</h3>
+ <p>${w.architecture}</p>
+
+ <h3>3. Historical Importance</h3>
+ <p>${w.importance}</p>
+
+ <h3>4. Interesting Facts</h3>
+ <ul>${w.facts.map(f=>`<li>${f}</li>`).join("")}</ul>
+ `;
+ document.getElementById("detailModal").style.display="block";
+ document.body.style.overflow="hidden";
+}
+
+function closeDetails(){
+ document.getElementById("detailModal").style.display="none";
+ document.body.style.overflow="auto";
+}
+
+document.getElementById("detailModal").addEventListener("click",function(e){
+ if(e.target===this) closeDetails();
+});
 </script>
+
 </body>
 </html>
-  
